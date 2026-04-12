@@ -1,0 +1,1 @@
+uv add qdrant-client langchain langchain-community langchain-openai langchain-text-splitters langchain-huggingface sentence-transformers pypdf python-dotenv

@@ -1,3 +1,4 @@
+import os
 from langchain_community.document_loaders import PyPDFLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_openai import OpenAIEmbeddings
@@ -7,9 +8,25 @@ from qdrant_client import QdrantClient
 from config import QDRANT_URL, COLLECTION_NAME
 
 
-# 1. Load PDF
-loader = PyPDFLoader("data/Report.pdf")
-documents = loader.load()
+# 📁 Folder containing PDFs
+DATA_PATH = "data/"
+
+all_documents = []
+
+# 1. Load ALL PDFs
+for file in os.listdir(DATA_PATH):
+    if file.endswith(".pdf"):
+        file_path = os.path.join(DATA_PATH, file)
+        print(f"📄 Loading {file}...")
+
+        loader = PyPDFLoader(file_path)
+        documents = loader.load()
+
+        # 🔥 Add metadata (VERY IMPORTANT)
+        for doc in documents:
+            doc.metadata["source"] = file
+
+        all_documents.extend(documents)
 
 
 # 2. Chunking
